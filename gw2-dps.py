@@ -7,14 +7,17 @@ if __name__ == "__main__":
     parser.add_argument('url', help='dps.report url')
     args = parser.parse_args()
 
-    data = dr.read_json_url(args.url)
-    mechanics_df = dr.get_mechanics_df(data)
-    players_df = dr.get_players_df(data)
+    mech_df, player_df = dr.read_URL_list([args.url])
+
+
+    mechanics_list = mech_df['mechanic_name'].unique()
+    print("\nList of mechanics:")
+    print(mechanics_list)
 
     print("\nWho died when?")
-    death_df = mechanics_df.loc[mechanics_df['mechanic'] == 'Dead'].sort_values('time')
+    death_df = mech_df.loc[mech_df['mechanic_id'] == 'Dead'].sort_values('time')
     print(death_df)
 
     print("\nWhat about exposures?")
-    exposed_df = mechanics_df.loc[mechanics_df['mechanic'] == 'Exposed'].sort_values('time')
+    exposed_df = mech_df.loc[mech_df['mechanic_id'] == 'Exposed'].sort_values('time')
     print(exposed_df)
