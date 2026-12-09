@@ -1,13 +1,10 @@
-import argparse
-
-import dps_report as dr
+import sys
+import gw2_report_helper
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument('url', help='dps.report url')
-    args = parser.parse_args()
 
-    mech_df, player_df = dr.read_URL_list([args.url])
+    # print(sys.argv[1:])
+    mech_df, player_df = gw2_report_helper.read_URL_list(sys.argv[1:])
 
 
     mechanics_list = mech_df['mechanic_name'].unique()
@@ -15,9 +12,12 @@ if __name__ == "__main__":
     print(mechanics_list)
 
     print("\nWho died when?")
-    death_df = mech_df.loc[mech_df['mechanic_id'] == 'Dead'].sort_values('time')
+    death_df = mech_df.loc[mech_df['mechanic_name'] == 'Dead'].sort_values('time').drop("source", axis=1)
     print(death_df)
 
-    print("\nWhat about exposures?")
-    exposed_df = mech_df.loc[mech_df['mechanic_id'] == 'Exposed'].sort_values('time')
+    print("\nWhat about Pool of Despair Hit?")
+    exposed_df = mech_df.loc[mech_df['mechanic_name'] == 'Pool of Despair Hit'].sort_values('time').drop("source", axis=1)
     print(exposed_df)
+    print("\n Lets count hits per player")
+    print(exposed_df["actor"].value_counts())
+
